@@ -302,7 +302,12 @@
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contactForm" novalidate>
+        <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="ec68e4de-d7cf-4e36-8d09-20ca7bd44ab9" />
+          <input type="hidden" name="subject" value="Pesan Baru dari Web Portfolio" />
+          <input type="hidden" name="from_name" value="Portfolio Georgy Octavianus Fernando" />
+          <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
           <div class="form-group">
             <label for="name">Nama</label>
             <input type="text" id="name" name="name" placeholder="Nama lengkap Anda" required />
@@ -319,7 +324,7 @@
               required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Kirim Pesan</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>

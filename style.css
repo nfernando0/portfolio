@@ -214,6 +214,12 @@ textarea {
   width: 100%;
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* ===== Hero ===== */
 .hero {
   padding: 5.5rem 0 4.5rem;

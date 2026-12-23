@@ -92,11 +92,12 @@ copyEmailBtn?.addEventListener("click", async () => {
   }
 });
 
-// ===== Validasi Form Kontak (Demo Frontend) =====
+// ===== Form Kontak (Web3Forms) =====
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
+const submitBtn = document.getElementById("submitBtn");
 
-contactForm?.addEventListener("submit", (e) => {
+contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const name = contactForm.name.value.trim();
@@ -116,9 +117,39 @@ contactForm?.addEventListener("submit", (e) => {
     return;
   }
 
-  formStatus.textContent = `Terima kasih, ${name}! Pesan Anda telah tercatat (mode demo frontend).`;
-  formStatus.className = "form-status success";
-  contactForm.reset();
+  const originalText = submitBtn?.textContent || "Kirim Pesan";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Mengirim...";
+  }
+  formStatus.textContent = "";
+  formStatus.className = "form-status";
+
+  try {
+    const formData = new FormData(contactForm);
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      formStatus.textContent = `Terima kasih, ${name}! Pesan Anda berhasil dikirim.`;
+      formStatus.className = "form-status success";
+      contactForm.reset();
+    } else {
+      formStatus.textContent = result.message || "Gagal mengirim pesan. Silakan coba lagi.";
+      formStatus.className = "form-status error";
+    }
+  } catch {
+    formStatus.textContent = "Koneksi bermasalah. Periksa internet Anda lalu coba lagi.";
+    formStatus.className = "form-status error";
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
 });
 
 // ===== Animasi Muncul Saat Scroll =====
